@@ -1,8 +1,8 @@
-# ?? Product Management Portal (SIOMSAdmin)
+# Product Management Portal (SIOMSAdmin)
 
 An admin UI for inventory managers to create and manage products. Built with .NET 8, ASP.NET Core MVC (Razor Views), EF Core, Bootstrap, and Repository Pattern.
 
-## ?? Features
+## Features
 - CRUD: list, create, edit, delete products
 - Search by product name or category
 - Low stock UI warning when `StockQuantity < 10`
@@ -11,24 +11,24 @@ An admin UI for inventory managers to create and manage products. Built with .NE
 - Cookie-based login; product pages require authentication
 - Clean DI + Repository abstraction
 
-## ?? Tech Stack
+## Tech Stack
 - .NET 8, ASP.NET Core MVC (Razor Views)
 - EF Core SQL Server (`Microsoft.EntityFrameworkCore.SqlServer`)
 - Bootstrap 5 (layout and styling)
 - xUnit tests with a fake repository
 
-## ??? Solution Structure
-- `Controllers/` — `ProductController`, `AccountController`, `HomeController`
-- `Views/Product/` — `Index`, `Create`, `Edit`, `Details`
-- `Views/Account/` — `Login`, `AccessDenied`
-- `Views/Shared/_Layout.cshtml` — Navbar with logo and title
-- `Models/Product.cs` — Domain model with data annotations
-- `Data/ApplicationDbContext.cs` — EF Core DbContext
-- `Repositories/` — `IProductRepository`, `ProductRepository`
-- `wwwroot/images/logo.png` — Placeholder logo
-- `SIOMSAdmin.Tests/` — Unit tests and fakes
+## ?Solution Structure
+- `Controllers/` â€” `ProductController`, `AccountController`, `HomeController`
+- `Views/Product/` â€” `Index`, `Create`, `Edit`, `Details`
+- `Views/Account/` â€” `Login`, `AccessDenied`
+- `Views/Shared/_Layout.cshtml` â€” Navbar with logo and title
+- `Models/Product.cs` â€” Domain model with data annotations
+- `Data/ApplicationDbContext.cs` â€” EF Core DbContext
+- `Repositories/` â€” `IProductRepository`, `ProductRepository`
+- `wwwroot/images/logo.png` â€” Placeholder logo
+- `SIOMSAdmin.Tests/` â€” Unit tests and fakes
 
-## ?? Authentication
+## Authentication
 - Cookie authentication with login at `/Account/Login`
 - Default credentials (demo only):
   - Username: `manager`
@@ -37,7 +37,7 @@ An admin UI for inventory managers to create and manage products. Built with .NE
 
 To change demo credentials: update constants in `Controllers/AccountController.cs`.
 
-## ?? Domain & Business Rules
+## Domain & Business Rules
 - `Product` properties:
   - `ProductId (int)`
   - `Name (required, unique)`
@@ -51,7 +51,7 @@ To change demo credentials: update constants in `Controllers/AccountController.c
   - Low stock warning badge on list (`StockQuantity < 10`)
   - `CreatedDate` set automatically on insert (repository and DB default)
 
-## ?? Configuration
+## Configuration
 - Connection string in `appsettings.json` under `ConnectionStrings:SIOMSdb`
 - Default uses LocalDB:
 ```
@@ -60,7 +60,7 @@ Server=(localdb)\\mssqllocaldb;Database=SIOMSdb;Trusted_Connection=True;Multiple
 - Startup is configured for SQL Server in `Program.cs` using `AddDbContext<ApplicationDbContext>`
 - Database auto-create is disabled; use migrations to create/update schema
 
-## ??? Database (EF Core)
+## ?Database (EF Core)
 - Create migrations and update DB (optional, recommended):
 ```
 dotnet tool install --global dotnet-ef
@@ -69,7 +69,7 @@ dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
-## ??? Run the App
+## ?Run the App
 From the project directory:
 ```
 dotnet restore
@@ -80,7 +80,7 @@ Then open: `https://localhost:xxxx/`
 
 Home route points to `Product/Index` (requires login).
 
-## ?? Tests
+## Tests
 - Location: `SIOMSAdmin.Tests`
 - Approach: unit tests with an in-memory fake repository (no real DB)
 - Run:
@@ -88,15 +88,15 @@ Home route points to `Product/Index` (requires login).
 dotnet test SIOMSAdmin.Tests/SIOMSAdmin.Tests.csproj
 ```
 
-## ?? Patterns & Notes
+## Patterns & Notes
 - Repository Pattern with DI: `IProductRepository` registered in `Program.cs`
 - Validation: data annotations on `Product` and uniqueness checks in controller
 - UI: Bootstrap `table-hover`, subtle outline buttons, and header/logo
 - Edit preserves `CreatedDate` by loading and updating only mutable fields
 
-## ?? Security Notes
+## Security Notes
 - Demo login is hard-coded for simplicity. Replace with ASP.NET Core Identity or a real user store for production.
 - Always validate inputs server-side (already enabled with data annotations and model state checks).
 
-## ?? License
+## License
 This project is for demonstration and learning purposes. Replace demo credentials and validate security settings before production use.
